@@ -3713,3 +3713,21 @@ EOF
 )" 2>&1 | tee .agent-work/logs/issue36-comment.log
 https://github.com/promikailaminextra/hyperos_haptic_ports/issues/36#issuecomment-8174443234
 [0m
+[0m$ [0mgit status --short; git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Record issue 36 completion comment and update run log [skip ci]" && git push origin main 2>&1 | tail -20; git status --short; git log --oneline -4
+M .agent-work/logs/opencode-output.log
+?? .agent-work/logs/issue36-comment.log
+[main 4382ee5dc] Record issue 36 completion comment and update run log [skip ci]
+ 2 files changed, 61 insertions(+)
+ create mode 100644 .agent-work/logs/issue36-comment.log
+To https://github.com/promikailaminextra/hyperos_haptic_ports
+   1605adb6c..4382ee5dc  main -> main
+4382ee5dc Record issue 36 completion comment and update run log [skip ci]
+1605adb6c Log and verify HyperOS 3.0.316.0 CN fonts release (issue 36)
+bb4ef10e7 Extract HyperOS 3.0.316.0 CN fonts.xml and font_fallback.xml (issue 36)
+e40a97552 chore: recover OpenCode workspace [skip ci]
+[0m
+Done. Extracted `fonts.xml` and `font_fallback.xml` from the ROM's `system_ext` (`hyper_fonts.xml` / `hyper_font_fallback.xml`) and published:
+
+https://github.com/promikailaminextra/hyperos_haptic_ports/releases/tag/hyperos-3.0.316.0-CN-fonts
+
+Changes, scripts, verification logs, and the detailed issue comment were committed and pushed to `main`.
