@@ -3596,3 +3596,60 @@ total 216
 -rw-r--r-- 1 runner runner 119428 Dec 29 04:35 fonts.xml
 -rw-r--r-- 1 runner runner   1488 Dec 29 04:38 release-notes.md
 [0m
+[0m$ [0mgit status --short; git add -A && git commit -m "Extract HyperOS 3.0.316.0 CN fonts.xml and font_fallback.xml (issue 36)" && git push origin main 2>&1 | tail -20
+M .agent-work/logs/opencode-output.log
+?? .agent-work/logs/issue36-extract.log
+?? .agent-work/logs/issue36-rom-download.log
+?? .agent-work/logs/issue36-verify.log
+?? .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/
+?? .agent-work/tests/verify-hyperos-3.0.316.0-CN-fonts.sh
+?? .agent-work/tools/extract-hyperos-3.0.316.0-CN-fonts.sh
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <runner@runnervmee2he.evkqzqiibqxunnc0nlda1c34gc.bx.internal.cloudapp.net>) not allowed
+[0m
+[0m$ [0mgit -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Extract HyperOS 3.0.316.0 CN fonts.xml and font_fallback.xml (issue 36)" && git push origin main 2>&1 | tail -20
+[main bb4ef10e7] Extract HyperOS 3.0.316.0 CN fonts.xml and font_fallback.xml (issue 36)
+ 11 files changed, 7879 insertions(+), 3771 deletions(-)
+ create mode 100644 .agent-work/logs/issue36-extract.log
+ create mode 100644 .agent-work/logs/issue36-rom-download.log
+ create mode 100644 .agent-work/logs/issue36-verify.log
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/MANIFEST.md
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/font_fallback.xml
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/fonts.xml
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/release-notes.md
+ create mode 100755 .agent-work/tests/verify-hyperos-3.0.316.0-CN-fonts.sh
+ create mode 100755 .agent-work/tools/extract-hyperos-3.0.316.0-CN-fonts.sh
+To https://github.com/promikailaminextra/hyperos_haptic_ports
+   e40a97552..bb4ef10e7  main -> main
+[0m
+[0m$ [0mgh release view hyperos-3.0.316.0-CN-fonts --repo promikailaminextra/hyperos_haptic_ports >/dev/null 2>&1 && echo EXISTS || echo NOT_EXISTS
+NOT_EXISTS
+[0m
+[0m$ [0mgh release create hyperos-3.0.316.0-CN-fonts --repo promikailaminextra/hyperos_haptic_ports --title "HyperOS 3.0.316.0 CN — fonts.xml + font_fallback.xml" --notes-file .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/release-notes.md .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/fonts.xml .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/font_fallback.xml 2>&1 | tee .agent-work/logs/issue36-release-create.log; gh release view hyperos-3.0.316.0-CN-fonts --repo promikailaminextra/hyperos_haptic_ports --json url,tagName,assets --jq '{url,tagName,assets:[.assets[]|{name,size,url}]}'
+https://github.com/promikailaminextra/hyperos_haptic_ports/releases/tag/hyperos-3.0.316.0-CN-fonts
+{"assets":[{"name":"fonts.xml","size":119428,"url":"https://github.com/promikailaminextra/hyperos_haptic_ports/releases/download/hyperos-3.0.316.0-CN-fonts/fonts.xml"},{"name":"font_fallback.xml","size":82091,"url":"https://github.com/promikailaminextra/hyperos_haptic_ports/releases/download/hyperos-3.0.316.0-CN-fonts/font_fallback.xml"}],"tagName":"hyperos-3.0.316.0-CN-fonts","url":"https://github.com/promikailaminextra/hyperos_haptic_ports/releases/tag/hyperos-3.0.316.0-CN-fonts"}
+[0m
+[0m$ [0mrm -rf .agent-work/tmp/issue36/release-verify && mkdir -p .agent-work/tmp/issue36/release-verify && cd .agent-work/tmp/issue36/release-verify && gh release download hyperos-3.0.316.0-CN-fonts --repo promikailaminextra/hyperos_haptic_ports 2>&1 | tee ../../../../.agent-work/logs/issue36-release-download.log; ls -l; cd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && .agent-work/tests/verify-hyperos-3.0.316.0-CN-fonts.sh .agent-work/tmp/issue36/release-verify 2>&1 | tee .agent-work/logs/issue36-release-verify.log; echo ---; diff -q .agent-work/tmp/issue36/release-verify/fonts.xml .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/fonts.xml && diff -q .agent-work/tmp/issue36/release-verify/font_fallback.xml .agent-work/outputs/hyperos-3.0.316.0-CN-fonts/font_fallback.xml && echo "release assets match local outputs"
+total 204
+-rw-r--r-- 1 runner runner  82091 Dec 29 04:38 font_fallback.xml
+-rw-r--r-- 1 runner runner 119428 Dec 29 04:38 fonts.xml
+fonts.xml: OK
+font_fallback.xml: OK
+fonts.xml: OK (183 families, 660 fonts)
+font_fallback.xml: OK (182 families, 460 fonts)
+ALL CHECKS PASSED
+---
+release assets match local outputs
+[0m
