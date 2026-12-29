@@ -1,0 +1,12 @@
+==> Verifying existing source.zip
+source.zip: OK
+==> Verifying super.img
+super.img: OK
+==> Dumping system_ext_a
+liblp metadata version 10.0: 12 partitions, 6 extents, 3 groups, 1 block device(s)
+system_ext                 1461755904 bytes  8ca00fa1842e8549579590ebf075cda8779cf3dc030d81dc8558f2fb00b22cad
+images/system_ext.img: OK
+==> Extracting font XMLs
+fonts.xml: OK
+font_fallback.xml: OK
+==> Done: /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/issue36/extract-script-test/fonts.xml and /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/issue36/extract-script-test/font_fallback.xml
